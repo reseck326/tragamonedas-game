@@ -1,0 +1,6 @@
+{
+  "name": "La Frutera — Maquinita Tragamonedas Mexicana",
+  "description": "Maquinita tragamonedas clásica de tiendita mexicana con tablero iluminado de 24 casillas, frutas tradicionales (manzana, cereza, limón, sandía, campana, 777 y BAR), sonido retro y doble o nada.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
