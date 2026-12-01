@@ -128,3 +128,396 @@
     animation: none !important;
   }
 }
+
+/* ===================================================================
+   Classic Mexican maquinita look: aluminium-edged red cabinet, bulb
+   marquee, back-lit tile windows, sea-and-sky glass art, 7-seg LEDs.
+   =================================================================== */
+
+body {
+  background-image:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(180, 83, 9, 0.28), transparent 70%),
+    radial-gradient(ellipse at 50% 100%, #0b0705 0%, transparent 70%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 46px);
+  background-attachment: fixed;
+}
+
+/* red lacquer + aluminium angle trim with rivets */
+.cabinet-red-wood {
+  background:
+    linear-gradient(100deg, rgba(255, 255, 255, 0.16) 0%, transparent 18%, transparent 80%, rgba(0, 0, 0, 0.18) 100%),
+    linear-gradient(175deg, #e11d2b 0%, #bd1220 48%, #8f0f1a 100%);
+}
+
+.cabinet-aluminum {
+  box-shadow:
+    0 0 0 3px #f4f4f5,
+    0 0 0 5px #a1a1aa,
+    0 0 0 8px #d4d4d8,
+    0 0 0 9px #52525b,
+    inset 0 2px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -6px 14px rgba(0, 0, 0, 0.5),
+    0 34px 70px -12px rgba(0, 0, 0, 0.85);
+}
+
+.cabinet-aluminum::before,
+.cabinet-aluminum::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  height: 6px;
+  background: radial-gradient(circle, #f4f4f5 0 28%, #71717a 42%, transparent 50%) 0 0 / 20px 6px repeat-x;
+  opacity: 0.85;
+  pointer-events: none;
+}
+.cabinet-aluminum::before { top: 3px; }
+.cabinet-aluminum::after { bottom: 3px; }
+
+/* marquee sign with chasing bulbs */
+.marquee-sign {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, transparent 42%),
+    linear-gradient(90deg, #8f0f1a 0%, #d3192a 50%, #8f0f1a 100%);
+  border: 1px solid rgba(253, 224, 71, 0.55);
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.5);
+}
+
+.marquee-bulbs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.marquee-bulbs::before,
+.marquee-bulbs::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  height: 6px;
+  background:
+    radial-gradient(circle, #fffbe0 0 22%, #fde047 34%, rgba(250, 204, 21, 0.4) 50%, transparent 62%) 0 0 / 18px 6px repeat-x;
+  animation: bulbs-a 0.9s steps(1) infinite;
+}
+.marquee-bulbs::before { top: 2px; }
+.marquee-bulbs::after { bottom: 2px; animation-name: bulbs-b; }
+@keyframes bulbs-a { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes bulbs-b { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+/* cartoon logo lettering: yellow face, red outline, hard drop shadow */
+.logo-fruit {
+  color: #ffe14d;
+  letter-spacing: 0.03em;
+  -webkit-text-stroke: 1.5px #7f1020;
+  paint-order: stroke fill;
+  text-shadow:
+    0 2px 0 #b4141f,
+    0 4px 0 #7f1020,
+    0 6px 8px rgba(0, 0, 0, 0.6);
+  transform: skewX(-6deg);
+}
+
+/* the glass: sea-and-sky artwork behind everything, a diagonal reflection over it */
+.sea-art-bg {
+  background:
+    radial-gradient(ellipse 45% 14% at 18% 12%, rgba(255, 255, 255, 0.55), transparent 70%),
+    radial-gradient(ellipse 38% 12% at 82% 26%, rgba(255, 255, 255, 0.42), transparent 70%),
+    repeating-linear-gradient(178deg, rgba(255, 255, 255, 0.07) 0 5px, transparent 5px 13px),
+    linear-gradient(180deg, #38bdf8 0%, #1d78d8 34%, #0b4cb0 68%, #072a73 100%);
+}
+
+.glass-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 30;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.08) 20%, transparent 21%, transparent 58%, rgba(255, 255, 255, 0.07) 59%, transparent 72%);
+  box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+
+.sea-window {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.35) 0%, transparent 55%),
+    repeating-linear-gradient(178deg, rgba(255, 255, 255, 0.08) 0 5px, transparent 5px 12px),
+    linear-gradient(180deg, #67d4ff 0%, #2f8ef0 40%, #0f55c2 100%);
+  box-shadow: inset 0 0 18px rgba(0, 20, 80, 0.6);
+}
+
+/* the ring of 24 back-lit windows */
+.board-frame {
+  background: linear-gradient(180deg, #0a1633, #07102a);
+  border: 3px solid #e0a82a;
+  box-shadow:
+    0 0 0 2px #6b4a08,
+    inset 0 0 20px rgba(0, 0, 0, 0.85),
+    0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.tile-window {
+  border-radius: 7px;
+  border: 2px solid #8f1520;
+  background: radial-gradient(circle at 50% 30%, #fffdf3 0%, #fbe7a8 62%, #e6bf5e 100%);
+  filter: brightness(0.93);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.55),
+    inset 0 -7px 10px rgba(120, 53, 15, 0.32),
+    0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: box-shadow 0.5s ease-out, background 0.5s ease-out, filter 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.tile-window-lit,
+.tile-window-green {
+  transition-duration: 0.04s;
+  transform: scale(1.07);
+  filter: brightness(1.12) saturate(1.1);
+  border-color: #ffffff;
+}
+.tile-window-lit {
+  background: radial-gradient(circle at 50% 40%, #ffffff 0%, #fff3a3 55%, #fde047 100%);
+  box-shadow:
+    0 0 18px 7px rgba(250, 204, 21, 0.95),
+    0 0 36px 10px rgba(250, 204, 21, 0.4),
+    inset 0 0 16px #fff9c4;
+}
+.tile-window-green {
+  background: radial-gradient(circle at 50% 40%, #f0fff4 0%, #86efac 55%, #22c55e 100%);
+  box-shadow:
+    0 0 18px 7px rgba(34, 197, 94, 0.95),
+    0 0 36px 10px rgba(34, 197, 94, 0.4),
+    inset 0 0 16px #dcfce7;
+}
+.tile-window-luck {
+  background: radial-gradient(circle at 50% 35%, #fff2b8 0%, #fcd34d 60%, #f59e0b 100%);
+  border-color: #b91c1c;
+}
+.tile-window-bet {
+  background: radial-gradient(circle at 50% 30%, #fffef0 0%, #fde68a 60%, #f6c23e 100%);
+  border-color: #d97706;
+  filter: brightness(1.02);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.7), 0 0 8px 1px rgba(251, 191, 36, 0.55);
+}
+
+/* dark red 7-segment windows */
+.led-screen {
+  background: linear-gradient(180deg, #1a0606, #0d0303);
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.95),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* blue control deck: printed waves and fruit stickers, round pushbuttons in black bezels */
+.deck-art {
+  background-image:
+    repeating-linear-gradient(172deg, rgba(255, 255, 255, 0.06) 0 6px, transparent 6px 15px),
+    linear-gradient(180deg, #2b6be0 0%, #1d4ed8 45%, #172e86 100%);
+}
+
+.dome-button {
+  box-shadow:
+    0 0 0 3px #0a0a0c,
+    0 0 0 5px #6b7280,
+    inset 0 4px 7px rgba(255, 255, 255, 0.85),
+    inset 0 -5px 8px rgba(0, 0, 0, 0.28),
+    0 6px 0 #0a0a0c,
+    0 9px 12px rgba(0, 0, 0, 0.6);
+}
+.dome-button:not(:disabled) {
+  filter: drop-shadow(0 0 7px rgba(186, 230, 253, 0.5));
+}
+.dome-button:active:not(:disabled) {
+  box-shadow:
+    0 0 0 3px #0a0a0c,
+    0 0 0 5px #6b7280,
+    inset 0 2px 5px rgba(255, 255, 255, 0.75),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.3),
+    0 2px 0 #0a0a0c,
+    0 3px 6px rgba(0, 0, 0, 0.55);
+}
+
+/* coin acceptor: brushed plate, glowing blue bezel */
+.coin-halo {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #e4e4e7 0%, #c4c4ca 48%, #8e8e96 100%);
+  border: 2px solid #dbeafe;
+  box-shadow:
+    0 0 0 3px rgba(96, 165, 250, 0.9),
+    0 0 20px 6px rgba(59, 130, 246, 0.85),
+    0 0 46px 12px rgba(59, 130, 246, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  animation: coin-glow 2.4s ease-in-out infinite;
+}
+@keyframes coin-glow {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.9), 0 0 20px 6px rgba(59, 130, 246, 0.85), 0 0 46px 12px rgba(59, 130, 246, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+  50% { box-shadow: 0 0 0 3px rgba(147, 197, 253, 1), 0 0 26px 9px rgba(59, 130, 246, 1), 0 0 56px 16px rgba(59, 130, 246, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+}
+.coin-plate {
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #f1f1f3 0%, #b9b9c0 100%);
+  border: 2px solid #52525b;
+  box-shadow: inset 0 1px 0 #fff, inset 0 -3px 6px rgba(0, 0, 0, 0.25);
+}
+.coin-window {
+  background: radial-gradient(circle at 50% 35%, #2a2a30, #050507);
+  box-shadow: 0 0 0 3px #d4d4d8, 0 0 0 5px #52525b, inset 0 3px 6px rgba(0, 0, 0, 0.95);
+}
+
+/* coin tray: aluminium frame around a dark opening */
+.coin-tray {
+  background: linear-gradient(180deg, #f4f4f5 0%, #b4b4bb 52%, #e4e4e7 100%);
+  border: 2px solid #71717a;
+  box-shadow: inset 0 1px 0 #fff, 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+.coin-tray-hole {
+  background: linear-gradient(180deg, #050505, #1a1a1d);
+  box-shadow: inset 0 6px 10px rgba(0, 0, 0, 0.95), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* ===================================================================
+   Pass 2: the inside of the glass copied from the red Fruit Cocktail
+   photo: grey back-lit tiles on a black grid, gold frame, sky window,
+   gold nameplates, orange pay strip, brass cabinet trim.
+   =================================================================== */
+
+/* brass trim instead of aluminium (the red machine has gold edges) */
+.cabinet-aluminum {
+  box-shadow:
+    0 0 0 3px #ffe9a0,
+    0 0 0 5px #c9971f,
+    0 0 0 8px #f1cf6a,
+    0 0 0 9px #7a520c,
+    inset 0 2px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -6px 14px rgba(0, 0, 0, 0.5),
+    0 34px 70px -12px rgba(0, 0, 0, 0.85);
+}
+.cabinet-aluminum::before,
+.cabinet-aluminum::after {
+  background: radial-gradient(circle, #fff3b8 0 28%, #a9780f 42%, transparent 50%) 0 0 / 20px 6px repeat-x;
+}
+
+/* the glass behind the board: blue sea with bubbles */
+.sea-art-bg {
+  background:
+    radial-gradient(circle at 9% 14%, rgba(255, 255, 255, 0.35) 0 9px, transparent 10px),
+    radial-gradient(circle at 91% 38%, rgba(255, 255, 255, 0.3) 0 12px, transparent 13px),
+    radial-gradient(circle at 6% 72%, rgba(255, 255, 255, 0.28) 0 7px, transparent 8px),
+    radial-gradient(ellipse 40% 12% at 20% 22%, rgba(255, 255, 255, 0.4), transparent 70%),
+    linear-gradient(180deg, #4a8fe8 0%, #2d62c8 45%, #1a3a96 100%);
+}
+
+/* gold plates that carry PREMIOS / CREDITOS over the displays */
+.plate-gold {
+  color: #4a2a00;
+  background: linear-gradient(180deg, #fff0a0 0%, #f2c230 52%, #b7790a 100%);
+  border: 1px solid #7a520c;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4), 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* the displays: dark maroon boxes with a gold rim */
+.led-screen {
+  background: linear-gradient(180deg, #2a0609, #14030a) !important;
+  border-color: #d4a62e !important;
+}
+
+/* the ring of 24 tiles: grey windows on a black grid inside a thin gold frame */
+.board-frame {
+  background: #050505;
+  border: 2px solid #d9a826;
+  box-shadow:
+    0 0 0 2px #5c3f06,
+    inset 0 0 14px rgba(0, 0, 0, 0.9),
+    0 2px 6px rgba(0, 0, 0, 0.6);
+  gap: 3px;
+}
+
+.tile-window {
+  border-radius: 3px;
+  border: 1px solid #1a1a1a;
+  background: linear-gradient(180deg, #f6f6f4 0%, #d9d9dc 55%, #b9b9bf 100%);
+  filter: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 -5px 8px rgba(0, 0, 0, 0.18);
+}
+
+.tile-window-lit {
+  transform: scale(1.04);
+  filter: saturate(1.15);
+  border-color: #ffffff;
+}
+.tile-c0 { background: radial-gradient(circle at 50% 45%, #fff0f0 0%, #ff8a8a 55%, #ef2b3a 100%); box-shadow: 0 0 16px 6px rgba(239, 43, 58, 0.95), inset 0 0 14px #ffe0e0; }
+.tile-c1 { background: radial-gradient(circle at 50% 45%, #eef6ff 0%, #8ab9ff 55%, #2a6af0 100%); box-shadow: 0 0 16px 6px rgba(59, 130, 246, 0.95), inset 0 0 14px #e0eeff; }
+.tile-c2 { background: radial-gradient(circle at 50% 45%, #f0fff4 0%, #86efac 55%, #16a34a 100%); box-shadow: 0 0 16px 6px rgba(34, 197, 94, 0.95), inset 0 0 14px #dcfce7; }
+.tile-c3 { background: radial-gradient(circle at 50% 45%, #f0ffff 0%, #8aecff 55%, #06b6d4 100%); box-shadow: 0 0 16px 6px rgba(6, 182, 212, 0.95), inset 0 0 14px #cffafe; }
+.tile-c4 { background: radial-gradient(circle at 50% 45%, #fff0fa 0%, #ff9be0 55%, #e0309a 100%); box-shadow: 0 0 16px 6px rgba(224, 48, 154, 0.95), inset 0 0 14px #ffe0f5; }
+.tile-window-green {
+  background: radial-gradient(circle at 50% 45%, #f0fff4 0%, #86efac 55%, #16a34a 100%);
+  box-shadow: 0 0 16px 6px rgba(34, 197, 94, 0.95), inset 0 0 14px #dcfce7;
+  border-color: #ffffff;
+}
+.tile-window-luck {
+  background: linear-gradient(180deg, #fff6b0 0%, #ffd23a 55%, #e79a00 100%);
+  border-color: #7a1a1a;
+}
+.tile-window-bet {
+  background: linear-gradient(180deg, #ffffff 0%, #fff1b0 60%, #f7c948 100%);
+  border-color: #1a1a1a;
+  filter: none;
+  box-shadow: inset 0 0 0 1px #fff, 0 0 8px 2px rgba(251, 191, 36, 0.7);
+}
+
+/* the centre window: open sky with clouds */
+.sea-window {
+  background:
+    radial-gradient(ellipse 34% 11% at 22% 20%, rgba(255, 255, 255, 0.85), transparent 72%),
+    radial-gradient(ellipse 28% 9% at 78% 30%, rgba(255, 255, 255, 0.75), transparent 72%),
+    radial-gradient(ellipse 40% 10% at 50% 62%, rgba(255, 255, 255, 0.55), transparent 72%),
+    linear-gradient(180deg, #5bb6ff 0%, #8ccfff 55%, #4f9bf0 100%);
+  border-color: #e0a82a !important;
+  box-shadow: inset 0 0 18px rgba(0, 30, 100, 0.5);
+}
+
+/* red round medallions of the arch */
+.medallion {
+  background: radial-gradient(circle at 40% 30%, #ff9a9a 0%, #e11d2b 55%, #8f0f1a 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+/* orange pay strip with green end caps */
+.pay-strip {
+  position: relative;
+  background:
+    linear-gradient(90deg, #1b7a3a 0 2.2%, transparent 2.2% 97.8%, #1b7a3a 97.8% 100%),
+    linear-gradient(180deg, #ffb13a 0%, #f07b00 100%);
+  border: 2px solid #5a7a2a;
+  box-shadow: inset 0 0 10px rgba(120, 50, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+.bet-window {
+  background: linear-gradient(180deg, #3a0a14, #1c0409);
+  border: 1px solid #6b1a2a;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.9);
+}
+
+/* the multicolour FRUIT COCKTAIL lettering of the side art */
+.logo-multi {
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  transform: rotate(-4deg);
+}
+.logo-ch {
+  display: inline-block;
+  -webkit-text-stroke: 1.2px #1a0c3a;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 #1a0c3a;
+}
+.logo-ch-0 { color: #ff4b3a; }
+.logo-ch-1 { color: #ffb21a; transform: translateY(-1px); }
+.logo-ch-2 { color: #ffe83a; }
+.logo-ch-3 { color: #46d26a; transform: translateY(-1px); }
+.logo-ch-4 { color: #3aa8ff; }

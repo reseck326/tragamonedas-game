@@ -502,7 +502,7 @@ export default function App() {
   }, [rulesOpen, handlePlaceBet, handleSpin, handleCollect, handleRepeatBet]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#161210] text-stone-100 overflow-x-hidden pb-[env(safe-area-inset-bottom)]">
+    <div className="min-h-screen flex flex-col bg-transparent text-stone-100 overflow-x-hidden pb-[env(safe-area-inset-bottom)]">
       {/* Top Bar Contract: 3 zones separated by gap-4 sm:gap-8 */}
       <header className="border-b border-stone-800/80 bg-[#1b1614]">
         <div className="max-w-7xl mx-auto px-3 sm:px-8 py-2 sm:py-3.5 flex items-center justify-between gap-4 sm:gap-8">

@@ -1,10 +1,20 @@
 import React from 'react';
 import { TileKind } from '../types/game';
 
+// Painted-cartoon symbols in the style of the classic Mexican fruit machines: thick dark outline,
+// two-tone gradient fills and a white gloss highlight. All drawn on a 64x64 canvas.
+
 interface FruitArtworkProps {
   kind: TileKind;
   className?: string;
 }
+
+const OUT = '#2a1108';
+const SW = 3;
+
+const Gloss: React.FC<{ d: string; o?: number }> = ({ d, o = 0.75 }) => (
+  <path d={d} fill="#ffffff" opacity={o} />
+);
 
 export const FruitArtwork: React.FC<FruitArtworkProps> = ({
   kind,
@@ -15,41 +25,27 @@ export const FruitArtwork: React.FC<FruitArtworkProps> = ({
       return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
           <defs>
-            <radialGradient id="appleGrad" cx="35%" cy="30%" r="65%">
-              <stop offset="0%" stopColor="#FCA5A5" />
-              <stop offset="32%" stopColor="#EF4444" />
-              <stop offset="100%" stopColor="#991B1B" />
+            <radialGradient id="fa-apple" cx="34%" cy="30%" r="75%">
+              <stop offset="0%" stopColor="#ff9a8a" />
+              <stop offset="35%" stopColor="#ee2d2d" />
+              <stop offset="100%" stopColor="#8f0d14" />
             </radialGradient>
+            <linearGradient id="fa-leaf" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#9be564" />
+              <stop offset="100%" stopColor="#1f9d3a" />
+            </linearGradient>
           </defs>
+          <path d="M32 17 C32 11 34 7 38 4" stroke={OUT} strokeWidth="4.5" strokeLinecap="round" fill="none" />
+          <path d="M32 17 C32 11 34 7 38 4" stroke="#7a4a1d" strokeWidth="2" strokeLinecap="round" fill="none" />
+          <path d="M35 14 C38 6 49 6 52 12 C47 19 38 19 35 14 Z" fill="url(#fa-leaf)" stroke={OUT} strokeWidth="2.5" strokeLinejoin="round" />
           <path
-            d="M32 18 C32 11, 35 7, 39 5"
-            stroke="#451A03"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-            fill="none"
-          />
-          <path
-            d="M32 16 C37 7, 48 8, 49 15 C43 20, 35 19, 32 16 Z"
-            fill="#22C55E"
-            stroke="#14532D"
-            strokeWidth="2.4"
+            d="M32 19 C22 14 8 21 9 36 C10 50 20 60 28 57.5 C30.5 56.7 33.5 56.7 36 57.5 C44 60 54 50 55 36 C56 21 42 14 32 19 Z"
+            fill="url(#fa-apple)"
+            stroke={OUT}
+            strokeWidth={SW}
             strokeLinejoin="round"
           />
-          <path
-            d="M32 18 C21 15, 11 23, 12 36 C13 49, 21 57, 29 55.5 C31 55, 33 55, 35 55.5 C43 57, 51 49, 52 36 C53 23, 43 15, 32 18 Z"
-            fill="url(#appleGrad)"
-            stroke="#450A0A"
-            strokeWidth="2.8"
-          />
-          <path
-            d="M20 26 C18 31, 18.5 37, 21 41"
-            stroke="#FEF2F2"
-            strokeWidth="3.2"
-            strokeLinecap="round"
-            fill="none"
-            opacity="0.9"
-          />
-          <circle cx="24" cy="22" r="2" fill="#FEF2F2" opacity="0.9" />
+          <Gloss d="M16 30 C17 24 21 21 26 21 C22 24 20 28 19 34 C17 34 15.5 32 16 30 Z" />
         </svg>
       );
 
@@ -57,56 +53,25 @@ export const FruitArtwork: React.FC<FruitArtworkProps> = ({
       return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
           <defs>
-            <radialGradient id="cherryGrad" cx="35%" cy="30%" r="68%">
-              <stop offset="0%" stopColor="#FDA4AF" />
-              <stop offset="35%" stopColor="#E11D48" />
-              <stop offset="100%" stopColor="#881337" />
+            <radialGradient id="fa-cherry" cx="35%" cy="30%" r="75%">
+              <stop offset="0%" stopColor="#ff8f9e" />
+              <stop offset="38%" stopColor="#e3112f" />
+              <stop offset="100%" stopColor="#7d0620" />
             </radialGradient>
+            <linearGradient id="fa-leaf2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#9be564" />
+              <stop offset="100%" stopColor="#1f9d3a" />
+            </linearGradient>
           </defs>
-          <path
-            d="M20 37 C22 23, 28 15, 35 9 C38 17, 42 26, 44 36"
-            stroke="#14532D"
-            strokeWidth="3.4"
-            strokeLinecap="round"
-            fill="none"
-          />
-          <path
-            d="M35 9 C43 6, 51 11, 48 18 C42 18, 37 14, 35 9 Z"
-            fill="#4ADE80"
-            stroke="#14532D"
-            strokeWidth="2.4"
-            strokeLinejoin="round"
-          />
-          <circle
-            cx="20"
-            cy="44"
-            r="12"
-            fill="url(#cherryGrad)"
-            stroke="#4C0519"
-            strokeWidth="2.8"
-          />
-          <path
-            d="M14 39 C13 42, 13.5 45, 15 47"
-            stroke="#FFF1F2"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-            fill="none"
-          />
-          <circle
-            cx="43"
-            cy="45"
-            r="12"
-            fill="url(#cherryGrad)"
-            stroke="#4C0519"
-            strokeWidth="2.8"
-          />
-          <path
-            d="M37 40 C36 43, 36.5 46, 38 48"
-            stroke="#FFF1F2"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-            fill="none"
-          />
+          <path d="M20 40 C22 26 32 14 46 8" stroke={OUT} strokeWidth="4.5" strokeLinecap="round" fill="none" />
+          <path d="M44 42 C42 28 44 16 46 8" stroke={OUT} strokeWidth="4.5" strokeLinecap="round" fill="none" />
+          <path d="M20 40 C22 26 32 14 46 8" stroke="#7a4a1d" strokeWidth="2" strokeLinecap="round" fill="none" />
+          <path d="M44 42 C42 28 44 16 46 8" stroke="#7a4a1d" strokeWidth="2" strokeLinecap="round" fill="none" />
+          <path d="M46 9 C52 3 60 6 61 12 C55 16 49 14 46 9 Z" fill="url(#fa-leaf2)" stroke={OUT} strokeWidth="2.5" strokeLinejoin="round" />
+          <circle cx="19" cy="46" r="13" fill="url(#fa-cherry)" stroke={OUT} strokeWidth={SW} />
+          <circle cx="45" cy="47" r="13" fill="url(#fa-cherry)" stroke={OUT} strokeWidth={SW} />
+          <Gloss d="M12 42 C13 38 16 36 19 36 C16 39 15 42 15 46 C12.5 46 11.5 44 12 42 Z" />
+          <Gloss d="M38 43 C39 39 42 37 45 37 C42 40 41 43 41 47 C38.5 47 37.5 45 38 43 Z" />
         </svg>
       );
 
@@ -114,32 +79,25 @@ export const FruitArtwork: React.FC<FruitArtworkProps> = ({
       return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
           <defs>
-            <radialGradient id="lemonGrad" cx="38%" cy="32%" r="65%">
-              <stop offset="0%" stopColor="#FEF9C3" />
-              <stop offset="40%" stopColor="#FACC15" />
-              <stop offset="100%" stopColor="#CA8A04" />
+            <radialGradient id="fa-lemon" cx="38%" cy="32%" r="75%">
+              <stop offset="0%" stopColor="#fff9a8" />
+              <stop offset="40%" stopColor="#ffd91a" />
+              <stop offset="100%" stopColor="#c58b00" />
             </radialGradient>
+            <linearGradient id="fa-leaf3" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#9be564" />
+              <stop offset="100%" stopColor="#1f9d3a" />
+            </linearGradient>
           </defs>
+          <path d="M34 14 C38 5 48 5 52 10 C47 17 39 18 34 14 Z" fill="url(#fa-leaf3)" stroke={OUT} strokeWidth="2.5" strokeLinejoin="round" />
           <path
-            d="M39 17 C44 9, 53 11, 52 18 C47 22, 41 20, 39 17 Z"
-            fill="#22C55E"
-            stroke="#14532D"
-            strokeWidth="2.4"
+            d="M3 33 C6 29 9 28 11 26 C16 15 30 13 40 16 C52 19 57 27 58 28 C62 30 62 34 58 36 C57 37 52 46 40 50 C28 53 15 50 11 40 C9 38 6 37 3 33 Z"
+            fill="url(#fa-lemon)"
+            stroke={OUT}
+            strokeWidth={SW}
             strokeLinejoin="round"
           />
-          <path
-            d="M11 39 C8 34, 13 24, 23 18 C34 12, 46 14, 52 21 C56 27, 52 38, 42 45 C31 52, 15 48, 11 39 Z"
-            fill="url(#lemonGrad)"
-            stroke="#713F12"
-            strokeWidth="2.8"
-          />
-          <path
-            d="M21 25 C26 21, 34 20, 40 22"
-            stroke="#FEFCE8"
-            strokeWidth="3"
-            strokeLinecap="round"
-            fill="none"
-          />
+          <Gloss d="M16 28 C20 21 28 19 36 21 C28 22 22 26 19 32 C17 32 15 30 16 28 Z" />
         </svg>
       );
 
@@ -147,43 +105,24 @@ export const FruitArtwork: React.FC<FruitArtworkProps> = ({
       return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
           <defs>
-            <radialGradient id="orangeGrad" cx="35%" cy="30%" r="68%">
-              <stop offset="0%" stopColor="#FED7AA" />
-              <stop offset="35%" stopColor="#F97316" />
-              <stop offset="100%" stopColor="#C2410C" />
+            <radialGradient id="fa-orange" cx="36%" cy="30%" r="75%">
+              <stop offset="0%" stopColor="#ffd08a" />
+              <stop offset="38%" stopColor="#ff8a00" />
+              <stop offset="100%" stopColor="#b44a00" />
             </radialGradient>
+            <linearGradient id="fa-leaf4" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#9be564" />
+              <stop offset="100%" stopColor="#1f9d3a" />
+            </linearGradient>
           </defs>
-          <path
-            d="M32 16 L32 10"
-            stroke="#451A03"
-            strokeWidth="3.2"
-            strokeLinecap="round"
-          />
-          <path
-            d="M32 15 C38 7, 49 9, 48 16 C42 20, 35 19, 32 15 Z"
-            fill="#22C55E"
-            stroke="#14532D"
-            strokeWidth="2.4"
-            strokeLinejoin="round"
-          />
-          <circle
-            cx="32"
-            cy="36"
-            r="19"
-            fill="url(#orangeGrad)"
-            stroke="#7C2D12"
-            strokeWidth="2.8"
-          />
-          <path
-            d="M21 26 C19 30, 19 36, 21.5 40"
-            stroke="#FFF7ED"
-            strokeWidth="3"
-            strokeLinecap="round"
-            fill="none"
-          />
-          <circle cx="40" cy="31" r="1.4" fill="#9A3412" />
-          <circle cx="44" cy="37" r="1.4" fill="#9A3412" />
-          <circle cx="38" cy="43" r="1.4" fill="#9A3412" />
+          <circle cx="32" cy="35" r="24" fill="url(#fa-orange)" stroke={OUT} strokeWidth={SW} />
+          <path d="M31 12 C27 4 18 4 14 8 C19 15 27 16 31 12 Z" fill="url(#fa-leaf4)" stroke={OUT} strokeWidth="2.5" strokeLinejoin="round" />
+          <circle cx="32" cy="12.5" r="2.6" fill="#7a4a1d" stroke={OUT} strokeWidth="1.5" />
+          <g fill="#c25a00" opacity="0.5">
+            <circle cx="24" cy="40" r="1" /><circle cx="38" cy="30" r="1" /><circle cx="42" cy="44" r="1" />
+            <circle cx="30" cy="48" r="1" /><circle cx="20" cy="30" r="1" />
+          </g>
+          <Gloss d="M15 31 C16 24 21 19 28 18 C22 22 19 27 19 33 C16.5 34 14.5 33 15 31 Z" />
         </svg>
       );
 
@@ -191,36 +130,27 @@ export const FruitArtwork: React.FC<FruitArtworkProps> = ({
       return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
           <defs>
-            <linearGradient id="melonFlesh" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#F87171" />
-              <stop offset="100%" stopColor="#DC2626" />
+            <linearGradient id="fa-wm-flesh" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#ff6b7a" />
+              <stop offset="100%" stopColor="#d4122e" />
+            </linearGradient>
+            <linearGradient id="fa-wm-rind" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#4cc94a" />
+              <stop offset="100%" stopColor="#14762c" />
             </linearGradient>
           </defs>
-          {/* Outer green rind */}
-          <path
-            d="M7 26 C9 46, 22 54, 34 53 C46 52, 55 41, 57 24 L7 26 Z"
-            fill="#15803D"
-            stroke="#052E16"
-            strokeWidth="2.8"
-            strokeLinejoin="round"
-          />
-          {/* Light green stripe / inner rind */}
-          <path
-            d="M11 26.5 C13 42, 24 49, 34 48 C43 47, 51 38, 53 24.5 L11 26.5 Z"
-            fill="#DCFCE7"
-          />
-          {/* Crimson flesh */}
-          <path
-            d="M14 27 C16 39, 25 45, 34 44 C41 43, 48 36, 50 25 L14 27 Z"
-            fill="url(#melonFlesh)"
-            stroke="#991B1B"
-            strokeWidth="1.2"
-          />
-          {/* Seeds */}
-          <ellipse cx="24" cy="32" rx="1.6" ry="2.8" fill="#18181B" />
-          <ellipse cx="32" cy="36" rx="1.6" ry="2.8" fill="#18181B" />
-          <ellipse cx="40" cy="31" rx="1.6" ry="2.8" fill="#18181B" />
-          <ellipse cx="28" cy="40" rx="1.4" ry="2.3" fill="#18181B" />
+          <path d="M4 22 C4 44 18 56 32 56 C46 56 60 44 60 22 Z" fill="url(#fa-wm-rind)" stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+          <path d="M9 24 C10 41 20 51 32 51 C44 51 54 41 55 24 Z" fill="#f3ffd6" stroke={OUT} strokeWidth="2" strokeLinejoin="round" />
+          <path d="M12 24 C13 38 22 47 32 47 C42 47 51 38 52 24 Z" fill="url(#fa-wm-flesh)" />
+          <g fill="#1a0a05">
+            <ellipse cx="23" cy="32" rx="1.8" ry="2.8" transform="rotate(-15 23 32)" />
+            <ellipse cx="32" cy="36" rx="1.8" ry="2.8" />
+            <ellipse cx="41" cy="32" rx="1.8" ry="2.8" transform="rotate(15 41 32)" />
+            <ellipse cx="28" cy="42" rx="1.6" ry="2.5" />
+            <ellipse cx="37" cy="42" rx="1.6" ry="2.5" />
+          </g>
+          <path d="M4 22 L60 22" stroke={OUT} strokeWidth={SW} strokeLinecap="round" />
+          <Gloss d="M12 28 C13 36 16 41 20 44 C16 38 15 33 15 28 Z" o={0.5} />
         </svg>
       );
 
@@ -228,275 +158,215 @@ export const FruitArtwork: React.FC<FruitArtworkProps> = ({
       return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
           <defs>
-            <linearGradient id="bellGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#FEF08A" />
-              <stop offset="50%" stopColor="#FACC15" />
-              <stop offset="100%" stopColor="#D97706" />
+            <linearGradient id="fa-bell" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#fff3a0" />
+              <stop offset="45%" stopColor="#ffc400" />
+              <stop offset="100%" stopColor="#b86b00" />
             </linearGradient>
           </defs>
-          <circle
-            cx="32"
-            cy="52"
-            r="5.5"
-            fill="#B45309"
-            stroke="#451A03"
-            strokeWidth="2.4"
-          />
-          <circle
-            cx="32"
-            cy="10"
-            r="4"
-            fill="#FACC15"
-            stroke="#78350F"
-            strokeWidth="2.4"
-          />
+          <circle cx="32" cy="9" r="4.2" fill="#ffd33a" stroke={OUT} strokeWidth="2.5" />
           <path
-            d="M18 33 C18 20, 23 14, 32 14 C41 14, 46 20, 46 33 L53 46 C54 48, 52.5 50, 50 50 L14 50 C11.5 50, 10 48, 11 46 L18 33 Z"
-            fill="url(#bellGrad)"
-            stroke="#78350F"
-            strokeWidth="2.8"
+            d="M32 12 C20 12 15 22 15 33 C15 42 11 46 7 50 L7 53 L57 53 L57 50 C53 46 49 42 49 33 C49 22 44 12 32 12 Z"
+            fill="url(#fa-bell)"
+            stroke={OUT}
+            strokeWidth={SW}
             strokeLinejoin="round"
           />
-          <path
-            d="M23 22 C22 29, 21 36, 18 44"
-            stroke="#FEFCE8"
-            strokeWidth="3.2"
-            strokeLinecap="round"
-            fill="none"
-          />
+          <circle cx="32" cy="55" r="5.2" fill="#ffd33a" stroke={OUT} strokeWidth="2.5" />
+          <Gloss d="M21 24 C23 19 27 17 31 17 C26 20 24 25 24 33 C21 33 20 28 21 24 Z" />
+          <path d="M9 50 L55 50" stroke={OUT} strokeWidth="2" opacity="0.45" />
         </svg>
       );
 
     case 'seven':
       return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
-          <rect
-            x="4"
-            y="10"
-            width="56"
-            height="44"
-            rx="8"
-            fill="#FEF3C7"
-            stroke="#B91C1C"
-            strokeWidth="3"
-          />
-          {/* Bold classic double 77 shadow + red fill */}
+          <defs>
+            <linearGradient id="fa-seven" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#ff8a6a" />
+              <stop offset="45%" stopColor="#e5162a" />
+              <stop offset="100%" stopColor="#8b0a1a" />
+            </linearGradient>
+          </defs>
           <text
-            x="33"
-            y="45"
-            textAnchor="middle"
-            fill="#450A0A"
-            fontFamily="Chakra Petch, sans-serif"
-            fontWeight="700"
-            fontSize="34"
-            letterSpacing="-2"
-          >
-            77
-          </text>
+            x="32" y="47" textAnchor="middle" fontSize="40" fontWeight="900"
+            fontFamily="'Chakra Petch', Impact, sans-serif" fontStyle="italic"
+            stroke={OUT} strokeWidth="9" strokeLinejoin="round" fill={OUT}
+          >77</text>
           <text
-            x="31"
-            y="43"
-            textAnchor="middle"
-            fill="#DC2626"
-            stroke="#FACC15"
-            strokeWidth="1.4"
-            fontFamily="Chakra Petch, sans-serif"
-            fontWeight="700"
-            fontSize="34"
-            letterSpacing="-2"
-          >
-            77
-          </text>
+            x="32" y="47" textAnchor="middle" fontSize="40" fontWeight="900"
+            fontFamily="'Chakra Petch', Impact, sans-serif" fontStyle="italic"
+            stroke="#ffffff" strokeWidth="5" strokeLinejoin="round" fill="#ffffff"
+          >77</text>
+          <text
+            x="32" y="47" textAnchor="middle" fontSize="40" fontWeight="900"
+            fontFamily="'Chakra Petch', Impact, sans-serif" fontStyle="italic"
+            fill="url(#fa-seven)"
+          >77</text>
         </svg>
       );
 
     case 'bar':
       return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
-          <rect
-            x="4"
-            y="12"
-            width="56"
-            height="40"
-            rx="7"
-            fill="#991B1B"
-            stroke="#FACC15"
-            strokeWidth="3"
-          />
-          <rect
-            x="8"
-            y="16"
-            width="48"
-            height="32"
-            rx="4"
-            fill="#18181B"
-            stroke="#F59E0B"
-            strokeWidth="1.5"
-          />
+          <defs>
+            <linearGradient id="fa-bar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#3a3a44" />
+              <stop offset="100%" stopColor="#07070a" />
+            </linearGradient>
+            <linearGradient id="fa-bar-gold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#fff3a0" />
+              <stop offset="55%" stopColor="#ffc400" />
+              <stop offset="100%" stopColor="#c27a00" />
+            </linearGradient>
+          </defs>
+          <rect x="3" y="15" width="58" height="34" rx="6" fill="url(#fa-bar)" stroke="#ffc400" strokeWidth="3.5" />
+          <rect x="7" y="19" width="50" height="26" rx="3.5" fill="none" stroke="#ff8a00" strokeWidth="1.5" opacity="0.9" />
           <text
-            x="32"
-            y="40"
-            textAnchor="middle"
-            fill="#FACC15"
-            stroke="#78350F"
-            strokeWidth="0.6"
-            fontFamily="Chakra Petch, sans-serif"
-            fontWeight="700"
-            fontSize="21"
-            letterSpacing="1.2"
-          >
-            BAR
-          </text>
+            x="32" y="40" textAnchor="middle" fontSize="21" fontWeight="900"
+            fontFamily="'Chakra Petch', Impact, sans-serif" letterSpacing="1"
+            stroke={OUT} strokeWidth="3" strokeLinejoin="round" fill={OUT}
+          >BAR</text>
+          <text
+            x="32" y="40" textAnchor="middle" fontSize="21" fontWeight="900"
+            fontFamily="'Chakra Petch', Impact, sans-serif" letterSpacing="1"
+            fill="url(#fa-bar-gold)"
+          >BAR</text>
+          <path d="M8 21 H56" stroke="#ffffff" strokeWidth="1.5" opacity="0.35" />
         </svg>
       );
 
     case 'luck':
       return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
-          <polygon
-            points="32,5 39,22 57,22 43,33 48,51 32,40 16,51 21,33 7,22 25,22"
-            fill="#FACC15"
-            stroke="#713F12"
-            strokeWidth="2.8"
+          <defs>
+            <radialGradient id="fa-star" cx="40%" cy="35%" r="75%">
+              <stop offset="0%" stopColor="#fffbd0" />
+              <stop offset="45%" stopColor="#ffd21e" />
+              <stop offset="100%" stopColor="#d07a00" />
+            </radialGradient>
+          </defs>
+          <path
+            d="M32 4 L40 23 L60 24.5 L44.5 37.5 L49.5 57 L32 46.5 L14.5 57 L19.5 37.5 L4 24.5 L24 23 Z"
+            fill="url(#fa-star)"
+            stroke={OUT}
+            strokeWidth={SW}
             strokeLinejoin="round"
           />
-          <circle
-            cx="32"
-            cy="31"
-            r="8"
-            fill="#EF4444"
-            stroke="#FEF08A"
-            strokeWidth="2"
-          />
+          <circle cx="32" cy="33" r="7" fill="#e5162a" stroke={OUT} strokeWidth="2.5" />
+          <circle cx="30" cy="31" r="2" fill="#ffffff" opacity="0.8" />
         </svg>
       );
+
+    default:
+      return null;
   }
 };
 
-/** Cute cartoon watermelon mascot for the inner Fruit Cocktail glass */
-export const WatermelonMascot: React.FC<{ className?: string }> = ({
-  className = 'w-14 h-14',
-}) => (
-  <svg viewBox="0 0 80 80" className={className} aria-hidden="true">
-    {/* Little arms & gloves */}
-    <path
-      d="M15 44 C8 42, 7 35, 11 32"
-      stroke="#18181B"
-      strokeWidth="3"
-      strokeLinecap="round"
-      fill="none"
-    />
-    <circle cx="11" cy="31" r="5" fill="#FFFFFF" stroke="#18181B" strokeWidth="2.2" />
-    <path
-      d="M65 44 C72 42, 73 35, 69 32"
-      stroke="#18181B"
-      strokeWidth="3"
-      strokeLinecap="round"
-      fill="none"
-    />
-    <circle cx="69" cy="31" r="5" fill="#FFFFFF" stroke="#18181B" strokeWidth="2.2" />
+const Eye: React.FC<{ cx: number; cy: number; r?: number; look?: number }> = ({ cx, cy, r = 6, look = 0 }) => (
+  <g>
+    <ellipse cx={cx} cy={cy} rx={r} ry={r * 1.15} fill="#ffffff" stroke={OUT} strokeWidth="2" />
+    <circle cx={cx + look} cy={cy + 1} r={r * 0.55} fill="#2a1108" />
+    <circle cx={cx + look - 1.2} cy={cy - 1} r={r * 0.2} fill="#ffffff" />
+  </g>
+);
 
-    {/* Little legs */}
-    <path d="M32 63 L30 72" stroke="#18181B" strokeWidth="3.2" strokeLinecap="round" />
-    <ellipse cx="27" cy="73" rx="6" ry="3.5" fill="#FACC15" stroke="#18181B" strokeWidth="2" />
-    <path d="M48 63 L50 72" stroke="#18181B" strokeWidth="3.2" strokeLinecap="round" />
-    <ellipse cx="53" cy="73" rx="6" ry="3.5" fill="#FACC15" stroke="#18181B" strokeWidth="2" />
-
-    {/* Body */}
-    <path
-      d="M13 30 C15 53, 27 64, 40 64 C53 64, 65 53, 67 30 L13 30 Z"
-      fill="#15803D"
-      stroke="#18181B"
-      strokeWidth="2.8"
-    />
-    <path
-      d="M17 30.5 C19 49, 29 59, 40 59 C51 59, 61 49, 63 30.5 L17 30.5 Z"
-      fill="#DCFCE7"
-    />
-    <path
-      d="M20 31 C22 46, 30 55, 40 55 C50 55, 58 46, 60 31 L20 31 Z"
-      fill="#EF4444"
-    />
-
-    {/* Cool shades / cartoon eyes */}
-    <rect x="24" y="34" width="14" height="9" rx="3" fill="#18181B" />
-    <rect x="42" y="34" width="14" height="9" rx="3" fill="#18181B" />
-    <line x1="38" y1="37" x2="42" y2="37" stroke="#18181B" strokeWidth="2.5" />
-    <line x1="27" y1="37" x2="31" y2="37" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" />
-    <line x1="45" y1="37" x2="49" y2="37" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" />
-
-    {/* Cheerful smile */}
-    <path
-      d="M34 47 Q40 52 46 47"
-      stroke="#18181B"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      fill="none"
-    />
+/** the black bandit with the red cap that stands on the left of the centre window */
+export const BanditMascot: React.FC<{ className?: string }> = ({ className = 'w-16 h-16' }) => (
+  <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+    <defs>
+      <radialGradient id="fa-bandit" cx="40%" cy="30%" r="80%">
+        <stop offset="0%" stopColor="#5a5a6a" />
+        <stop offset="50%" stopColor="#1c1c26" />
+        <stop offset="100%" stopColor="#050508" />
+      </radialGradient>
+      <linearGradient id="fa-cap" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stopColor="#ff5a4a" />
+        <stop offset="100%" stopColor="#b1111f" />
+      </linearGradient>
+    </defs>
+    <path d="M14 52 C10 56 12 60 18 60 L26 60 L26 52 Z" fill="#ffffff" stroke={OUT} strokeWidth="2.5" strokeLinejoin="round" />
+    <path d="M50 52 C54 56 52 60 46 60 L38 60 L38 52 Z" fill="#ffffff" stroke={OUT} strokeWidth="2.5" strokeLinejoin="round" />
+    <ellipse cx="32" cy="42" rx="19" ry="17" fill="url(#fa-bandit)" stroke={OUT} strokeWidth={SW} />
+    <path d="M8 24 C9 12 22 6 33 6 C46 6 57 12 57 24 C50 20 40 18 32 18 C24 18 15 20 8 24 Z" fill="url(#fa-cap)" stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+    <path d="M4 25 C14 21 22 20 32 20 C44 20 52 22 61 27 C57 30 50 27 32 27 C16 27 9 30 4 25 Z" fill="#c4121f" stroke={OUT} strokeWidth="2.5" strokeLinejoin="round" />
+    <Eye cx={24} cy={36} r={6.2} look={1.5} />
+    <Eye cx={41} cy={36} r={6.2} look={1.5} />
+    <path d="M22 30 L29 33" stroke={OUT} strokeWidth="3" strokeLinecap="round" />
+    <path d="M43 30 L36 33" stroke={OUT} strokeWidth="3" strokeLinecap="round" />
+    <path d="M26 48 Q32 53 38 48" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" fill="none" />
   </svg>
 );
 
-/** Cute cartoon lemon mascot for the inner Fruit Cocktail glass */
-export const LemonMascot: React.FC<{ className?: string }> = ({
-  className = 'w-14 h-14',
-}) => (
-  <svg viewBox="0 0 80 80" className={className} aria-hidden="true">
-    {/* Leaf on head */}
-    <path
-      d="M40 16 C45 7, 56 8, 55 16 C49 20, 42 19, 40 16 Z"
-      fill="#22C55E"
-      stroke="#14532D"
-      strokeWidth="2.4"
-    />
-    {/* Little arms */}
-    <path
-      d="M16 44 C9 42, 9 34, 13 31"
-      stroke="#18181B"
-      strokeWidth="3"
-      strokeLinecap="round"
-      fill="none"
-    />
-    <circle cx="13" cy="30" r="5" fill="#FFFFFF" stroke="#18181B" strokeWidth="2.2" />
-    <path
-      d="M64 44 C71 42, 71 34, 67 31"
-      stroke="#18181B"
-      strokeWidth="3"
-      strokeLinecap="round"
-      fill="none"
-    />
-    <circle cx="67" cy="30" r="5" fill="#FFFFFF" stroke="#18181B" strokeWidth="2.2" />
+/** kept for compatibility: older imports still ask for the watermelon, the bandit takes its place */
+export const WatermelonMascot = BanditMascot;
 
-    {/* Little legs */}
-    <path d="M33 61 L31 71" stroke="#18181B" strokeWidth="3.2" strokeLinecap="round" />
-    <ellipse cx="28" cy="72" rx="6" ry="3.5" fill="#EF4444" stroke="#18181B" strokeWidth="2" />
-    <path d="M47 61 L49 71" stroke="#18181B" strokeWidth="3.2" strokeLinecap="round" />
-    <ellipse cx="52" cy="72" rx="6" ry="3.5" fill="#EF4444" stroke="#18181B" strokeWidth="2" />
-
-    {/* Lemon oval body */}
-    <ellipse
-      cx="40"
-      cy="40"
-      rx="24"
-      ry="22"
-      fill="#FACC15"
-      stroke="#713F12"
-      strokeWidth="2.8"
-    />
-    {/* Big cartoon eyes */}
-    <ellipse cx="32" cy="36" rx="5" ry="6.5" fill="#FFFFFF" stroke="#18181B" strokeWidth="2" />
-    <circle cx="33" cy="37" r="2.6" fill="#18181B" />
-    <circle cx="34" cy="35" r="1" fill="#FFFFFF" />
-    <ellipse cx="48" cy="36" rx="5" ry="6.5" fill="#FFFFFF" stroke="#18181B" strokeWidth="2" />
-    <circle cx="47" cy="37" r="2.6" fill="#18181B" />
-    <circle cx="48" cy="35" r="1" fill="#FFFFFF" />
-
-    {/* Cheerful smile */}
+/** the cheerful lemon that stands on the right of the centre window */
+export const LemonMascot: React.FC<{ className?: string }> = ({ className = 'w-16 h-16' }) => (
+  <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+    <defs>
+      <radialGradient id="fa-lemon-m" cx="38%" cy="30%" r="80%">
+        <stop offset="0%" stopColor="#fffbb0" />
+        <stop offset="42%" stopColor="#ffd91a" />
+        <stop offset="100%" stopColor="#c58b00" />
+      </radialGradient>
+      <linearGradient id="fa-leaf-m" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#9be564" />
+        <stop offset="100%" stopColor="#1f9d3a" />
+      </linearGradient>
+    </defs>
+    <path d="M36 10 C40 1 52 1 56 6 C51 14 42 15 36 10 Z" fill="url(#fa-leaf-m)" stroke={OUT} strokeWidth="2.5" strokeLinejoin="round" />
+    <ellipse cx="22" cy="58" rx="7" ry="4" fill="#e5162a" stroke={OUT} strokeWidth="2.5" />
+    <ellipse cx="42" cy="58" rx="7" ry="4" fill="#e5162a" stroke={OUT} strokeWidth="2.5" />
+    <path d="M9 38 C3 36 3 28 8 26" stroke={OUT} strokeWidth="5.5" strokeLinecap="round" fill="none" />
+    <path d="M9 38 C3 36 3 28 8 26" stroke="#ffd91a" strokeWidth="2.5" strokeLinecap="round" fill="none" />
+    <path d="M55 38 C61 36 61 28 56 26" stroke={OUT} strokeWidth="5.5" strokeLinecap="round" fill="none" />
+    <path d="M55 38 C61 36 61 28 56 26" stroke="#ffd91a" strokeWidth="2.5" strokeLinecap="round" fill="none" />
     <path
-      d="M34 48 Q40 53 46 48"
-      stroke="#18181B"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      fill="none"
+      d="M5 36 C8 32 11 31 13 29 C18 17 31 14 41 17 C52 20 57 28 58 30 C62 32 61 38 58 40 C57 42 53 52 41 55 C29 58 17 54 13 45 C10 43 7 41 5 36 Z"
+      fill="url(#fa-lemon-m)"
+      stroke={OUT}
+      strokeWidth={SW}
+      strokeLinejoin="round"
     />
+    <Eye cx={27} cy={34} r={5.6} look={1} />
+    <Eye cx={41} cy={34} r={5.6} look={1} />
+    <path d="M22 27 L30 30" stroke={OUT} strokeWidth="2.8" strokeLinecap="round" />
+    <path d="M46 27 L38 30" stroke={OUT} strokeWidth="2.8" strokeLinecap="round" />
+    <path d="M27 44 Q34 50 41 44" fill="#e5162a" stroke={OUT} strokeWidth="2.5" strokeLinejoin="round" />
+    <path d="M18 24 C21 20 26 18 31 18 C25 20 22 24 21 28 C19 28 17.5 26 18 24 Z" fill="#fff" opacity="0.7" />
+  </svg>
+);
+
+/** the big strawberry of the side art, next to the multicolour logo */
+export const StrawberryMascot: React.FC<{ className?: string }> = ({ className = 'w-24 h-24' }) => (
+  <svg viewBox="0 0 64 72" className={className} aria-hidden="true">
+    <defs>
+      <radialGradient id="fa-straw" cx="38%" cy="30%" r="80%">
+        <stop offset="0%" stopColor="#ff8f8f" />
+        <stop offset="42%" stopColor="#e5162a" />
+        <stop offset="100%" stopColor="#8a0a18" />
+      </radialGradient>
+      <linearGradient id="fa-straw-leaf" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#9be564" />
+        <stop offset="100%" stopColor="#1f9d3a" />
+      </linearGradient>
+    </defs>
+    <path d="M12 18 C18 8 28 12 32 16 C36 12 46 8 52 18 C46 16 40 20 32 22 C24 20 18 16 12 18 Z" fill="url(#fa-straw-leaf)" stroke={OUT} strokeWidth="2.5" strokeLinejoin="round" />
+    <path d="M32 16 L32 6" stroke={OUT} strokeWidth="4" strokeLinecap="round" />
+    <path d="M32 16 L32 6" stroke="#3aa84a" strokeWidth="1.8" strokeLinecap="round" />
+    <path d="M7 28 C7 20 16 18 32 20 C48 18 57 20 57 28 C57 46 44 66 32 68 C20 66 7 46 7 28 Z" fill="url(#fa-straw)" stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+    <g fill="#ffe27a" opacity="0.85">
+      <ellipse cx="16" cy="32" rx="1.3" ry="2" /><ellipse cx="48" cy="32" rx="1.3" ry="2" />
+      <ellipse cx="14" cy="44" rx="1.3" ry="2" /><ellipse cx="50" cy="44" rx="1.3" ry="2" />
+      <ellipse cx="22" cy="54" rx="1.3" ry="2" /><ellipse cx="42" cy="54" rx="1.3" ry="2" />
+      <ellipse cx="32" cy="60" rx="1.3" ry="2" /><ellipse cx="32" cy="27" rx="1.3" ry="2" />
+    </g>
+    <Eye cx={24} cy={38} r={6} look={1} />
+    <Eye cx={40} cy={38} r={6} look={1} />
+    <path d="M20 31 L28 34" stroke={OUT} strokeWidth="2.8" strokeLinecap="round" />
+    <path d="M44 31 L36 34" stroke={OUT} strokeWidth="2.8" strokeLinecap="round" />
+    <path d="M25 49 Q32 57 39 49 Z" fill="#7a0a18" stroke={OUT} strokeWidth="2.5" strokeLinejoin="round" />
+    <path d="M17 24 C20 20 26 19 31 21 C25 22 21 26 20 30 C18 30 16.5 27 17 24 Z" fill="#fff" opacity="0.6" />
   </svg>
 );

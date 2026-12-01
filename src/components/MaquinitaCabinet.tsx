@@ -1,9 +1,11 @@
 import React from 'react';
 import { BET_SYMBOLS, BOARD_TILES } from '../data/boardConfig';
 import { BoardTile, GamePhase, SymbolId, TileKind } from '../types/game';
+import { LedDisplay } from './LedDisplay';
 import {
   FruitArtwork,
   LemonMascot,
+  StrawberryMascot,
   WatermelonMascot,
 } from './FruitArtwork';
 
@@ -64,26 +66,22 @@ export const MaquinitaCabinet: React.FC<MaquinitaCabinetProps> = ({
   const isGamble = phase === 'WIN_GAMBLE' && winAmount > 0;
   const canBet = !isBusy && !isGamble;
 
-  const formatLed = (val: number, digits = 4) =>
-    String(Math.max(0, Math.floor(val))).padStart(digits, '0');
 
   return (
     <section
       aria-label="Maquinita tragamonedas estilo Fruit Cocktail"
-      className="cabinet-red-wood rounded-xl sm:rounded-2xl border-2 border-zinc-300/70 p-1.5 sm:p-3.5 w-full max-w-[430px] md:max-w-[780px] mx-auto shadow-2xl"
+      className="cabinet-red-wood cabinet-aluminum relative rounded-xl sm:rounded-2xl p-2 sm:p-4 w-full max-w-[430px] md:max-w-[780px] mx-auto"
     >
-      {/* Top Chrome & Red Marquee Header */}
+      {/* Top Chrome & Red Marquee Header: lit bulbs around a glossy red sign */}
       <div className="chrome-trim rounded-t-lg sm:rounded-t-xl p-0.5 sm:p-1 mb-1.5 sm:mb-2">
-        <div className="bg-gradient-to-r from-red-800 via-red-600 to-red-800 rounded-md sm:rounded-lg px-2.5 sm:px-4 py-1 sm:py-1.5 flex items-center justify-between gap-2 border border-amber-300/50">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="font-display text-sm sm:text-xl font-bold tracking-wider text-amber-300 drop-shadow-[0_2px_2px_rgba(0,0,0,0.85)] truncate">
+        <div className="marquee-sign rounded-md sm:rounded-lg px-3 sm:px-5 py-1.5 sm:py-2 flex items-center justify-between gap-2">
+          <div className="marquee-bulbs" aria-hidden="true" />
+          <div className="flex items-center gap-2 min-w-0 relative z-10">
+            <span className="logo-fruit font-display text-lg sm:text-3xl font-bold truncate">
               FRUIT COCKTAIL
             </span>
-            <span className="hidden sm:inline text-xs font-semibold text-amber-100/90">
-              · La Frutera Clásica
-            </span>
           </div>
-          <span className="font-display text-[10px] sm:text-sm font-bold text-yellow-200 tracking-wide shrink-0">
+          <span className="relative z-10 font-display text-[10px] sm:text-sm font-bold text-yellow-100 tracking-[0.2em] shrink-0 drop-shadow-[0_1px_1px_rgba(0,0,0,0.9)]">
             TRAGAMONEDAS
           </span>
         </div>
@@ -91,40 +89,37 @@ export const MaquinitaCabinet: React.FC<MaquinitaCabinetProps> = ({
 
       {/* Upper Illuminated Glass + Right Side Chrome Coin Acceptor */}
       <div className="chrome-trim rounded-lg sm:rounded-xl p-1 sm:p-1.5">
-        <div className="sky-glass-bg rounded-md sm:rounded-lg border-2 border-zinc-800/80 p-1.5 sm:p-3 flex flex-col md:flex-row gap-2 sm:gap-3">
+        <div className="sea-art-bg glass-screen rounded-md sm:rounded-lg border-2 border-zinc-900 p-1.5 sm:p-3 flex flex-col md:flex-row gap-2 sm:gap-3 relative">
           {/* Main Acrylic Glass Column */}
           <div className="flex-1 min-w-0 flex flex-col gap-1.5 sm:gap-2">
             {/* Top PREMIOS & CREDITOS LED Counters */}
             <div className="grid grid-cols-2 gap-2 sm:gap-3 px-0.5 sm:px-1">
               <div className="flex flex-col items-center">
-                <span className="font-display text-[10px] sm:text-sm font-bold tracking-wider text-amber-300 drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)] leading-tight mb-0.5">
+                <span className="plate-gold font-display text-[10px] sm:text-sm font-bold tracking-wider leading-tight mb-1 px-3 py-0.5 rounded">
                   PREMIOS
                 </span>
-                <div className="led-screen w-full rounded border-2 border-zinc-700 px-2 sm:px-3 py-0.5 sm:py-1 text-center">
-                  <span
-                    className={`font-led text-base sm:text-2xl font-bold ${
-                      winAmount > 0 ? 'led-amber-digits' : 'led-red-digits'
-                    }`}
-                  >
-                    {formatLed(winAmount)}
-                  </span>
+                <div className="led-screen w-full rounded border-2 border-zinc-700 px-2 sm:px-3 py-1 sm:py-1.5 flex justify-center">
+                  <LedDisplay
+                    value={winAmount}
+                    digits={4}
+                    amber={winAmount > 0}
+                    className="h-5 sm:h-8 w-auto"
+                  />
                 </div>
               </div>
 
               <div className="flex flex-col items-center">
-                <span className="font-display text-[10px] sm:text-sm font-bold tracking-wider text-amber-300 drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)] leading-tight mb-0.5">
+                <span className="plate-gold font-display text-[10px] sm:text-sm font-bold tracking-wider leading-tight mb-1 px-3 py-0.5 rounded">
                   CRÉDITOS
                 </span>
-                <div className="led-screen w-full rounded border-2 border-zinc-700 px-2 sm:px-3 py-0.5 sm:py-1 text-center">
-                  <span className="font-led text-base sm:text-2xl font-bold led-red-digits">
-                    {formatLed(credits)}
-                  </span>
+                <div className="led-screen w-full rounded border-2 border-zinc-700 px-2 sm:px-3 py-1 sm:py-1.5 flex justify-center">
+                  <LedDisplay value={credits} digits={4} className="h-5 sm:h-8 w-auto" />
                 </div>
               </div>
             </div>
 
             {/* 7x7 Illuminated Square Ring + Authentic Fruit Cocktail Inner Glass */}
-            <div className="grid grid-cols-7 grid-rows-7 gap-0.5 sm:gap-1 bg-amber-950/65 p-1 sm:p-1.5 rounded-lg border-2 border-amber-300/75 shadow-inner">
+            <div className="board-frame grid grid-cols-7 grid-rows-7 gap-0.5 sm:gap-1 p-1 sm:p-1.5 rounded-lg">
               {BOARD_TILES.map((tile) => {
                 const isCurrent = activeTileIndex === tile.index;
                 const isBonusHit = bonusLitIndices.includes(tile.index);
@@ -139,18 +134,16 @@ export const MaquinitaCabinet: React.FC<MaquinitaCabinetProps> = ({
                       gridRow: tile.gridRow,
                       gridColumn: tile.gridCol,
                     }}
-                    className={`relative flex items-center justify-center rounded-sm p-1 aspect-square select-none transition-transform duration-75 border-2 ${
+                    className={`tile-window relative flex items-center justify-center p-1 aspect-square select-none ${
                       isBonusHit
-                        ? 'bg-emerald-400 border-white tile-bonus-lit scale-[1.06] z-10'
+                        ? 'tile-window-green z-10'
                         : isCurrent
-                          ? tile.index % 2 === 0
-                            ? 'bg-yellow-300 border-white tile-lit scale-[1.07] z-10'
-                            : 'bg-emerald-400 border-white tile-bonus-lit scale-[1.07] z-10'
+                          ? `tile-window-lit tile-c${tile.index % 5} z-10`
                           : isLuck
-                            ? 'bg-gradient-to-b from-amber-300 via-yellow-200 to-orange-300 border-red-600'
+                            ? 'tile-window-luck'
                             : isBetOn
-                              ? 'bg-gradient-to-b from-[#fffef5] to-amber-200 border-amber-500'
-                              : 'bg-gradient-to-b from-[#fffdf7] to-[#fef3c7] border-red-600/80'
+                              ? 'tile-window-bet'
+                              : ''
                     }`}
                   >
                     {/* Centered Bold Silkscreen Fruit Drawing */}
@@ -182,17 +175,21 @@ export const MaquinitaCabinet: React.FC<MaquinitaCabinetProps> = ({
               {/* Center 5x5 Blue Sky Window (Exact Photo Layout) */}
               <div
                 style={{ gridColumn: '2 / 7', gridRow: '2 / 7' }}
-                className="sky-glass-bg rounded border sm:border-2 border-amber-300/80 p-1 sm:p-2.5 flex flex-col items-center justify-between relative overflow-hidden"
+                className="sea-window rounded border sm:border-2 border-amber-300/80 p-1 sm:p-2.5 flex flex-col items-center justify-between relative overflow-hidden"
               >
                 {/* Top 2-Digit Red LED Display */}
-                <div className="led-screen rounded border border-zinc-700 sm:border-2 px-2 sm:px-3.5 py-0.5 min-w-[46px] sm:min-w-[64px] text-center shadow-md z-10">
-                  <span className="font-led text-sm sm:text-2xl font-bold led-red-digits leading-none">
-                    {gambleRoll !== null
-                      ? formatLed(gambleRoll, 2)
-                      : lastLandedTile && phase !== 'SPINNING'
-                        ? formatLed(lastLandedTile.index + 1, 2)
-                        : '00'}
-                  </span>
+                <div className="led-screen rounded border border-zinc-700 sm:border-2 px-2 sm:px-3.5 py-0.5 sm:py-1 flex justify-center shadow-md z-10">
+                  <LedDisplay
+                    value={
+                      gambleRoll !== null
+                        ? gambleRoll
+                        : lastLandedTile && phase !== 'SPINNING'
+                          ? lastLandedTile.index + 1
+                          : 0
+                    }
+                    digits={2}
+                    className="h-4 sm:h-7 w-auto"
+                  />
                 </div>
 
                 {/* Curved Arch of 7 Circular Fruit Medallions */}
@@ -206,8 +203,8 @@ export const MaquinitaCabinet: React.FC<MaquinitaCabinetProps> = ({
                         key={`${item.kind}-${i}`}
                         className={`${item.offsetClass} w-5 h-5 sm:w-8 sm:h-8 rounded-full border sm:border-2 flex items-center justify-center shadow ${
                           isArchHit
-                            ? 'bg-yellow-300 border-white scale-110'
-                            : 'bg-amber-50/95 border-red-600'
+                            ? 'bg-yellow-200 border-white scale-110 shadow-[0_0_10px_3px_rgba(250,204,21,0.9)]'
+                            : 'medallion border-red-900'
                         }`}
                       >
                         <FruitArtwork
@@ -221,16 +218,16 @@ export const MaquinitaCabinet: React.FC<MaquinitaCabinetProps> = ({
 
                 {/* Middle Stage: Cartoon Mascots Flanking Central LED & Crest */}
                 <div className="w-full flex items-center justify-between gap-0.5 sm:gap-2 my-auto z-10">
-                  <WatermelonMascot className="w-8 h-8 sm:w-16 sm:h-16 shrink-0 drop-shadow-md" />
+                  <WatermelonMascot className="w-9 h-9 sm:w-20 sm:h-20 shrink-0 drop-shadow-md" />
 
                   <div className="flex flex-col items-center text-center min-w-0 flex-1">
                     {/* Center 4-digit red LED inside glass (shows Bet or Win) */}
-                    <div className="led-screen rounded border border-zinc-700 sm:border-2 px-1.5 sm:px-2.5 py-0.5 mb-0.5 sm:mb-1 w-full max-w-[96px] sm:max-w-[116px]">
-                      <span className="font-led text-xs sm:text-lg font-bold led-red-digits leading-none">
-                        {isGamble
-                          ? formatLed(winAmount, 4)
-                          : formatLed(totalBet, 4)}
-                      </span>
+                    <div className="led-screen rounded border border-zinc-700 sm:border-2 px-1.5 sm:px-2.5 py-0.5 sm:py-1 mb-0.5 sm:mb-1 w-full max-w-[96px] sm:max-w-[116px] flex justify-center">
+                      <LedDisplay
+                        value={isGamble ? winAmount : totalBet}
+                        digits={4}
+                        className="h-3.5 sm:h-6 w-auto"
+                      />
                     </div>
 
                     {/* Fruit Cocktail Center Emblem / Current Hit */}
@@ -262,7 +259,7 @@ export const MaquinitaCabinet: React.FC<MaquinitaCabinetProps> = ({
                     </div>
                   </div>
 
-                  <LemonMascot className="w-8 h-8 sm:w-16 sm:h-16 shrink-0 drop-shadow-md" />
+                  <LemonMascot className="w-9 h-9 sm:w-20 sm:h-20 shrink-0 drop-shadow-md" />
                 </div>
 
                 {/* Bottom 4 Mini Bonus Columns + Status Strip */}
@@ -296,8 +293,8 @@ export const MaquinitaCabinet: React.FC<MaquinitaCabinetProps> = ({
               </div>
             </div>
 
-            {/* Bottom Glass Strip: 8 Fruit Paytable Boxes + 2-Digit Red LED Bet Counters */}
-            <div className="grid grid-cols-8 gap-0.5 sm:gap-1 bg-blue-950/85 p-1 sm:p-1.5 rounded-lg border sm:border-2 border-amber-300/60">
+            {/* Bottom strip: orange pay panel, green end caps, yellow multipliers, white fruit boxes, maroon bet windows */}
+            <div className="pay-strip grid grid-cols-8 gap-0.5 sm:gap-1.5 p-1 sm:px-5 sm:py-2 rounded-lg">
               {BET_SYMBOLS.map((sym) => {
                 const betVal = bets[sym.id] || 0;
                 const isHit =
@@ -307,29 +304,28 @@ export const MaquinitaCabinet: React.FC<MaquinitaCabinetProps> = ({
                     key={sym.id}
                     className="flex flex-col items-center gap-0.5 sm:gap-1"
                   >
+                    <span className="font-led text-[9px] sm:text-xs font-bold text-yellow-200 leading-none drop-shadow-[0_1px_0_rgba(120,40,0,0.9)]">
+                      {sym.mainMult}
+                    </span>
                     <div
-                      className={`w-full rounded-sm px-0.5 py-0.5 sm:py-1 flex flex-col items-center border ${
+                      className={`w-full rounded-sm px-0.5 py-0.5 sm:py-1 flex flex-col items-center border-2 ${
                         isHit
-                          ? 'bg-yellow-300 border-white'
-                          : 'bg-gradient-to-b from-[#fffef5] to-amber-100 border-red-700/80'
+                          ? 'bg-yellow-200 border-white shadow-[0_0_10px_3px_rgba(250,204,21,0.9)]'
+                          : 'bg-gradient-to-b from-white to-stone-200 border-stone-700'
                       }`}
                     >
-                      <span className="font-led text-[8px] sm:text-[10px] font-bold text-red-700 leading-none mb-0.5">
-                        {sym.mainMult}
-                      </span>
                       <FruitArtwork
                         kind={sym.id}
-                        className="w-4 h-4 sm:w-6 sm:h-6"
+                        className="w-5 h-5 sm:w-8 sm:h-8"
                       />
                     </div>
-                    <div className="led-screen w-full rounded border border-zinc-700 py-0.5 text-center">
-                      <span
-                        className={`font-led text-[10px] sm:text-sm font-bold leading-none ${
-                          betVal > 0 ? 'led-red-digits' : 'text-red-950'
-                        }`}
-                      >
-                        {formatLed(betVal, 2)}
-                      </span>
+                    <div className="bet-window w-full rounded-sm py-0.5 sm:py-1 flex justify-center">
+                      <LedDisplay
+                        value={betVal}
+                        digits={2}
+                        dim={betVal === 0}
+                        className="h-3 sm:h-5 w-auto"
+                      />
                     </div>
                   </div>
                 );
@@ -340,8 +336,8 @@ export const MaquinitaCabinet: React.FC<MaquinitaCabinetProps> = ({
           {/* Right Side Panel: Illuminated Chrome Coin Acceptor (Desktop & Tablet md+) */}
           <div className="hidden md:flex md:w-[144px] shrink-0 flex-col items-center justify-between gap-3 bg-gradient-to-b from-blue-600/85 to-blue-800/85 rounded-lg border border-sky-300/45 p-2.5">
             {/* Chrome Coin Acceptor with Blue LED Halo */}
-            <div className="coin-halo rounded-xl p-2 border-2 border-white/80 flex flex-col items-center w-full max-w-[165px] md:max-w-none">
-              <div className="text-[10px] font-bold text-zinc-800 tracking-wide mb-1.5 text-center">
+            <div className="coin-halo rounded-xl p-2 flex flex-col items-center w-full max-w-[165px] md:max-w-none">
+              <div className="text-[10px] font-bold text-zinc-700 tracking-[0.18em] mb-1.5 text-center">
                 MONEDERO
               </div>
 
@@ -350,10 +346,10 @@ export const MaquinitaCabinet: React.FC<MaquinitaCabinetProps> = ({
                 disabled={isBusy}
                 onClick={() => onInsertCoin(5)}
                 title="Haz clic para meter moneda de $5"
-                className="group relative w-14 h-20 rounded-lg bg-gradient-to-b from-zinc-200 to-zinc-400 border-2 border-zinc-600 shadow-inner flex flex-col items-center justify-center gap-1.5 cursor-pointer hover:brightness-105 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                className="coin-plate group relative w-14 h-20 rounded-lg flex flex-col items-center justify-center gap-1.5 cursor-pointer hover:brightness-105 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               >
-                <div className="w-7 h-7 rounded-full border-2 border-zinc-700 bg-zinc-300 flex items-center justify-center shadow-inner">
-                  <div className="w-1.5 h-5 bg-zinc-900 rounded-full" />
+                <div className="coin-window w-8 h-8 rounded-full flex items-center justify-center">
+                  <div className="w-1.5 h-5 bg-zinc-950 rounded-full shadow-[0_0_4px_rgba(0,0,0,0.9)]" />
                 </div>
                 <span className="text-[9px] font-bold text-zinc-800 bg-amber-300/90 px-1.5 py-0.5 rounded">
                   +$5
@@ -382,15 +378,18 @@ export const MaquinitaCabinet: React.FC<MaquinitaCabinetProps> = ({
 
             {/* Graphic Badge Below Coin Slot */}
             <div className="flex flex-col items-center text-center my-auto px-1">
-              <div className="font-display text-sm font-bold text-amber-300 leading-tight drop-shadow-[0_2px_2px_rgba(0,0,0,0.9)]">
-                FRUIT
-                <br />
-                COCKTAIL
+              <div className="logo-multi font-display font-bold leading-none" aria-label="Fruit Cocktail">
+                {['FRUIT', 'COCKTAIL'].map((word) => (
+                  <div key={word} className="whitespace-nowrap">
+                    {word.split('').map((ch, i) => (
+                      <span key={i} className={`logo-ch logo-ch-${i % 5}`}>
+                        {ch}
+                      </span>
+                    ))}
+                  </div>
+                ))}
               </div>
-              <div className="flex items-center gap-1 mt-1.5">
-                <FruitArtwork kind="apple" className="w-8 h-8" />
-                <FruitArtwork kind="cherry" className="w-8 h-8" />
-              </div>
+              <StrawberryMascot className="w-24 h-24 mt-2 drop-shadow-[0_3px_3px_rgba(0,0,0,0.5)]" />
               <span className="text-[10px] text-sky-100/90 mt-1 font-medium">
                 Toca la ranura
               </span>
@@ -400,10 +399,10 @@ export const MaquinitaCabinet: React.FC<MaquinitaCabinetProps> = ({
       </div>
 
       {/* Brushed Chrome Deck Hinge */}
-      <div className="chrome-trim h-1.5 sm:h-2.5 rounded-full my-1.5 sm:my-2" />
+      <div className="chrome-trim h-2 sm:h-3 rounded-full my-2 sm:my-2.5" />
 
       {/* Blue Graphic Control Deck with Round Domed Arcade Pushbuttons */}
-      <div className="control-deck-bg rounded-lg sm:rounded-xl border-2 border-zinc-300/70 p-2 sm:p-4">
+      <div className="control-deck-bg deck-art rounded-lg sm:rounded-xl border-2 border-zinc-300/70 p-2 sm:p-4">
         {/* Action Row: Single-row 6-column thumb grid on mobile, split flex on sm+ */}
         <div className="grid grid-cols-6 gap-1 sm:flex sm:items-center sm:justify-between sm:gap-3 pb-2.5 mb-2.5 sm:pb-3 sm:mb-3 border-b border-sky-300/25">
           <div className="flex flex-col items-center gap-1">
@@ -548,12 +547,16 @@ export const MaquinitaCabinet: React.FC<MaquinitaCabinetProps> = ({
           ))}
         </div>
 
-        <div className="chrome-trim rounded-lg p-1 w-28 sm:w-44 shrink-0 ml-auto">
-          <div className="bg-zinc-900 rounded px-2.5 sm:px-3 py-1.5 sm:py-2 border border-zinc-700 flex items-center justify-between">
-            <span className="text-[9px] sm:text-[10px] font-semibold text-zinc-400">
+        <div className="coin-tray rounded-md p-1.5 w-28 sm:w-44 shrink-0 ml-auto">
+          <div className="coin-tray-hole rounded px-2.5 sm:px-3 py-2 sm:py-3 flex items-center justify-between">
+            <span className="text-[9px] sm:text-[10px] font-semibold text-zinc-500 tracking-widest">
               CAJÓN
             </span>
-            <span className="font-led text-[10px] sm:text-xs text-amber-300">
+            <span
+              className={`font-led text-[10px] sm:text-xs ${
+                winAmount > 0 ? 'text-amber-300 animate-pulse' : 'text-zinc-600'
+              }`}
+            >
               {winAmount > 0 ? 'PREMIO' : 'LISTO'}
             </span>
           </div>
